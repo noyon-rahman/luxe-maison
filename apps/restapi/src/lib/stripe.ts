@@ -30,7 +30,7 @@ export function getStripePublishableKey(): string | null {
 export async function verifyStripePayment(
   paymentIntentId: string,
   expectedTotal: number,
-): Promise<{ ok: true } | { ok: false; message: string }> {
+): Promise<{ ok: true; message?: undefined } | { ok: false; message: string }> {
   const stripe = getStripe();
   if (!stripe) {
     return { ok: false, message: 'Card payments are not configured' };
